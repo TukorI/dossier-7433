@@ -1,0 +1,6 @@
+{
+  "name": "Dossier 7433",
+  "description": "Investigatives Archiv verifizierter US-Gerichtsakten, Fluglogs und Primärquellen (Dossier 7433).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
