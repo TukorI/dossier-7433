@@ -5,7 +5,8 @@ enum class DocumentCategory(val labelDe: String) {
     COURT_FILINGS("Gerichtsakten"),
     FLIGHT_LOGS("Fluglogs"),
     DEPOSITIONS("Aussagen"),
-    FBI_DOJ("FBI & DOJ"),
+    FBI_DOJ("FBI Vault & DOJ"),
+    FBI_VAULT("FBI FOIA Vault"),
     FINANCE_CONTACTS("Finanz & Kontakte"),
     GEO_IRAN("Geopolitik & Iran"),
     CRIMINAL_CASES("Straf- & Zivilfälle"),
@@ -26,12 +27,21 @@ data class ExternalLink(
     val formatBadge: String = "WEB / PDF",
 )
 
+enum class Jurisdiction(val labelDe: String) {
+    ALL("Alle Gerichte"),
+    SDNY("SDNY New York"),
+    FLORIDA("Florida Circuit"),
+    USVI("US Virgin Islands"),
+    INTERNATIONAL("International / Naher Osten")
+}
+
 data class ArchiveDocument(
     val id: String,
     val docketCode: String,
     val title: String,
     val subtitle: String,
     val category: DocumentCategory,
+    val jurisdiction: Jurisdiction = Jurisdiction.SDNY,
     val releaseDate: String,
     val sourceOrigin: String,
     val pageCountLabel: String,

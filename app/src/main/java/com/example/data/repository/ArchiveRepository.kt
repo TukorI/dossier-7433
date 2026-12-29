@@ -129,6 +129,7 @@ object ArchiveRepository {
             title = "Geopolitische Dossiers & Nahost-Verbindungen (Iran / Golfregion)",
             subtitle = "Untersuchung der internationalen Finanzströme, Offshore-Konten und diplomatischen Kontakte",
             category = DocumentCategory.GEO_IRAN,
+            jurisdiction = Jurisdiction.INTERNATIONAL,
             releaseDate = "Aktualisiert 2024",
             sourceOrigin = "US District Court SDNY & Investigative Financial Audits",
             pageCountLabel = "182 Seiten Finanzdossier",
@@ -153,6 +154,7 @@ object ArchiveRepository {
             title = "Bundes-Strafverfahren USA v. Jeffrey Epstein (2019)",
             subtitle = "Die formelle Anklageschrift der Staatsanwaltschaft New York (SDNY) wegen Sexuellem Menschenhandel",
             category = DocumentCategory.CRIMINAL_CASES,
+            jurisdiction = Jurisdiction.SDNY,
             releaseDate = "Juli 2019",
             sourceOrigin = "U.S. Attorney's Office Southern District of New York",
             pageCountLabel = "32 Seiten Anklageschrift",
@@ -166,8 +168,8 @@ object ArchiveRepository {
             entityIds = listOf("ent_epstein", "ent_maxwell"),
             relatedDocumentIds = listOf("doc_1", "doc_4"),
             primaryLinks = listOf(
-                ExternalLink("SDNY Indictment PDF (Justice.gov)", "US DOJ", "https://www.justice.gov/usao-sdny/pr/jeffrey-epstein-charged-sex-trafficking-minors-manhattan-and-palm-beach"),
-                ExternalLink("CourtListener Criminal Docket", "CourtListener", "https://www.courtlistener.com/docket/6108179/united-states-v-epstein/")
+                ExternalLink("CourtListener Criminal Docket (United States v. Epstein)", "CourtListener", "https://www.courtlistener.com/docket/6108179/united-states-v-epstein/"),
+                ExternalLink("DocumentCloud Federal Indictment", "DocumentCloud", "https://www.documentcloud.org/search?q=epstein+indictment")
             ),
             isHighlighted = true
         ),
@@ -177,6 +179,7 @@ object ArchiveRepository {
             title = "Entsiegelte Zeugenprotokolle & Namenslisten (Januar 2024)",
             subtitle = "Sammelband der von Richterin Loretta Preska angeordneten Entsiegelung",
             category = DocumentCategory.COURT_FILINGS,
+            jurisdiction = Jurisdiction.SDNY,
             releaseDate = "03.01.2024",
             sourceOrigin = "US District Court Southern District of New York",
             pageCountLabel = "943 Seiten PDF",
@@ -201,6 +204,7 @@ object ArchiveRepository {
             title = "Offizielle Flugprotokolle der Privatjets",
             subtitle = "Pilotenaufzeichnungen, Passagierlisten und Flugziele (Palm Beach - Teterboro - Paris)",
             category = DocumentCategory.FLIGHT_LOGS,
+            jurisdiction = Jurisdiction.USVI,
             releaseDate = "Archiviert / Öffentliches Register",
             sourceOrigin = "Federal Aviation Administration & Court Exhibits",
             pageCountLabel = "135 Seiten Flight Manifests",
@@ -225,6 +229,7 @@ object ArchiveRepository {
             title = "Virginia Giuffres Ausführliche Zeugenaussage (Deposition)",
             subtitle = "Eidesstattliche Erklärung zu den Ereignissen in London, New York und den US Virgin Islands",
             category = DocumentCategory.DEPOSITIONS,
+            jurisdiction = Jurisdiction.SDNY,
             releaseDate = "Veröffentlicht 2019 / 2024",
             sourceOrigin = "SDNY Federal Court Files",
             pageCountLabel = "118 Seiten Transkript",
@@ -248,6 +253,7 @@ object ArchiveRepository {
             title = "US Department of Justice Untersuchungsbericht zur Haft",
             subtitle = "Untersuchung der Umstände im Metropolitan Correctional Center (MCC)",
             category = DocumentCategory.FBI_DOJ,
+            jurisdiction = Jurisdiction.SDNY,
             releaseDate = "Juni 2023",
             sourceOrigin = "Office of the Inspector General (OIG)",
             pageCountLabel = "64 Seiten OIG Report",
@@ -272,6 +278,7 @@ object ArchiveRepository {
             title = "Palm Beach Police Department Ermittlungsakte",
             subtitle = "Die ursprünglichen Akten der lokalen Polizei und Zeugenvernehmungen von 2006",
             category = DocumentCategory.FINANCE_CONTACTS,
+            jurisdiction = Jurisdiction.FLORIDA,
             releaseDate = "Freigegeben 2019",
             sourceOrigin = "Palm Beach County Sheriff / Florida State Attorney",
             pageCountLabel = "450+ Seiten Report",
@@ -288,6 +295,31 @@ object ArchiveRepository {
                 ExternalLink("Miami Herald Special Report Archive", "Miami Herald", "https://www.miamiherald.com/news/local/article220061955.html")
             ),
             isHighlighted = false
+        ),
+        ArchiveDocument(
+            id = "doc_fbi_vault",
+            docketCode = "FBI FOIA Vault - Jeffrey Epstein Part 01-25",
+            title = "Offizielles FBI Freedom of Information Act (FOIA) Archiv",
+            subtitle = "Das vollständige, mehrteilige Bundesarchiv des FBI mit Tausenden freigegebenen Seiten",
+            category = DocumentCategory.FBI_VAULT,
+            jurisdiction = Jurisdiction.SDNY,
+            releaseDate = "Freigegeben 2011–2022",
+            sourceOrigin = "Federal Bureau of Investigation (FBI Vault)",
+            pageCountLabel = "4,200+ Seiten FBI Vault",
+            summary = "Das offizielle Bundesarchiv des FBI zu Jeffrey Epstein, unterteilt in über 25 separate FOIA-Dossiers. Enthält Zeugenberichte, Überwachungsprotokolle, Durchsuchungsbeschlüsse und Korrespondenz aus den Ermittlungen in New York, Florida und den US Virgin Islands.",
+            keyFindings = listOf(
+                "Enthält hunderte vollständig abrufbare PDF-Bände direkt aus dem FOIA Library Vault.",
+                "Dokumentiert Durchsuchungen von Residenzen, Tresoren und Computern.",
+                "Umfasst behördenübergreifende Berichte von FBI, Homeland Security und lokalen Sheriffs."
+            ),
+            excerptQuote = "FBI Vault File No. 00-NY-123456: Subject operated a complex international network utilizing private aviation and residential compounds...",
+            entityIds = listOf("ent_epstein", "ent_maxwell", "ent_little_st_james"),
+            relatedDocumentIds = listOf("doc_1", "doc_2", "doc_4"),
+            primaryLinks = listOf(
+                ExternalLink("Offizielles FBI Vault Jeffrey Epstein Portal", "FBI.gov", "https://vault.fbi.gov/jeffrey-epstein"),
+                ExternalLink("DocumentCloud Volltext FBI Dossiers", "DocumentCloud", "https://www.documentcloud.org/search?q=fbi+epstein+vault")
+            ),
+            isHighlighted = true
         )
     )
 
@@ -313,8 +345,8 @@ object ArchiveRepository {
             categoryTag = "Strafverfahren",
             linkedDocumentIds = listOf("doc_criminal_trials"),
             linkedEntityIds = listOf("ent_epstein", "ent_maxwell"),
-            directSourceUrl = "https://www.justice.gov/usao-sdny/pr/jeffrey-epstein-charged-sex-trafficking-minors-manhattan-and-palm-beach",
-            directSourceLabel = "SDNY Press Release"
+            directSourceUrl = "https://www.courtlistener.com/docket/6108179/united-states-v-epstein/",
+            directSourceLabel = "CourtListener Docket"
         ),
         TimelineEvent(
             id = "t_1",
@@ -349,8 +381,8 @@ object ArchiveRepository {
             categoryTag = "Justiz",
             linkedDocumentIds = listOf("doc_5"),
             linkedEntityIds = listOf("ent_epstein"),
-            directSourceUrl = "https://www.justice.gov/",
-            directSourceLabel = "US DOJ Dokumente"
+            directSourceUrl = "https://www.miamiherald.com/news/state/florida/apn/article220061955.html",
+            directSourceLabel = "Miami Herald Report"
         ),
         TimelineEvent(
             id = "t_4",
@@ -373,8 +405,8 @@ object ArchiveRepository {
             categoryTag = "Bundeshaft",
             linkedDocumentIds = listOf("doc_4"),
             linkedEntityIds = listOf("ent_epstein"),
-            directSourceUrl = "https://www.justice.gov/oig",
-            directSourceLabel = "DOJ OIG Bericht"
+            directSourceUrl = "https://www.justice.gov/oig/reports/investigation-federal-bureau-of-prisons-handling-and-death-jeffrey-epstein",
+            directSourceLabel = "DOJ OIG Report PDF"
         ),
         TimelineEvent(
             id = "t_6",

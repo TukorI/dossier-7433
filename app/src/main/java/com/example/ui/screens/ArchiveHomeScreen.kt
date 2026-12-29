@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -27,6 +28,7 @@ import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.model.ArchiveDocument
 import com.example.data.model.DocumentCategory
+import com.example.data.model.Jurisdiction
 import com.example.ui.components.DisclaimerBanner
 import com.example.viewmodel.ArchiveViewModel
 
@@ -36,9 +38,13 @@ fun ArchiveHomeScreen(viewModel: ArchiveViewModel) {
     val context = LocalContext.current
     val documents = viewModel.documents
     val categories = viewModel.categories
+    val jurisdictions = viewModel.jurisdictions
     val searchQuery = viewModel.searchQuery
     val selectedCategory = viewModel.selectedCategory
+    val selectedJurisdiction = viewModel.selectedJurisdiction
     val bookmarkedIds = viewModel.bookmarkedDocIds
+    val isSyncing = viewModel.isSyncing
+    val syncMessage = viewModel.syncStatusMessage
 
     val isInspection = LocalInspectionMode.current
     val previewPainter = if (isInspection) painterResource(R.drawable.img_archive_hero) else null
@@ -49,20 +55,38 @@ fun ArchiveHomeScreen(viewModel: ArchiveViewModel) {
                 title = {
                     Column {
                         Text(
-                            text = "Epstein Akten Archiv",
+                            text = "Dossier 7433",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Verifizierte US-Gerichtsakten & Primärquellen",
+                            text = "Investigatives US-Gerichtsarchiv",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
                 actions = {
+                    // Sync Remote Button
                     IconButton(
-                        onClick = { viewModel.shareLink(context, "Epstein Akten Archiv", "https://www.courtlistener.com/docket/4355835/giuffre-v-maxwell/") },
+                        onClick = { viewModel.syncRemoteDocuments() },
+                        modifier = Modifier.minimumInteractiveComponentSize()
+                    ) {
+                        if (isSyncing) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Sync,
+                                contentDescription = "Remote Dockets synchronisieren"
+                            )
+                        }
+                    }
+                    IconButton(
+                        onClick = { viewModel.shareLink(context, "Dossier 7433 Archiv", "https://www.courtlistener.com/docket/4355835/giuffre-v-maxwell/") },
                         modifier = Modifier.minimumInteractiveComponentSize()
                     ) {
                         Icon(
@@ -83,62 +107,91 @@ fun ArchiveHomeScreen(viewModel: ArchiveViewModel) {
                 .padding(innerPadding),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
-            // Hero Banner Card
+            // Sync Status Banner
+            if (syncMessage != null) {
+                item {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CloudSync,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Text(
+                                text = syncMessage,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Hero Dossier Card (Modern Open Source Investigative Header)
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                 ) {
-                    Column {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(160.dp)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            AsyncImage(
-                                model = R.drawable.img_archive_hero,
-                                contentDescription = "Archiv Titelbild",
-                                placeholder = previewPainter,
-                                error = previewPainter,
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.35f))
-                            )
                             Surface(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .padding(12.dp),
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(6.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Text(
-                                    text = "Öffentliches Register",
-                                    style = MaterialTheme.typography.labelMedium,
+                                    text = "OFFICIAL COURT DOCKETS",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Black,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
-                        }
-                        Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Unzensierte Gerichtsakten & Beweismittel",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "Direkter Zugriff auf Dockets, Zeugenaussagen (Giuffre v. Maxwell) und Flight Logs mit direkten Verlinkungen zu CourtListener und DocumentCloud.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                text = "CASE # 1:15-cv-07433",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
                             )
                         }
+
+                        Text(
+                            text = "Dossier 7433: Investigative Open Source Archive",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+
+                        Text(
+                            text = "Unfiltered primary source repository combining federal court filings, unsealed witness testimonies, FBI Vault releases, and flight manifests with direct verification links.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -183,7 +236,7 @@ fun ArchiveHomeScreen(viewModel: ArchiveViewModel) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(scrollState)
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     categories.forEach { cat ->
@@ -195,6 +248,37 @@ fun ArchiveHomeScreen(viewModel: ArchiveViewModel) {
                             leadingIcon = if (isSelected) {
                                 { Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
                             } else null
+                        )
+                    }
+                }
+            }
+
+            // Jurisdiction Filter Chips (Feature 4)
+            item {
+                val scrollState = rememberScrollState()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(scrollState)
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    jurisdictions.forEach { jur ->
+                        val isSelected = selectedJurisdiction == jur
+                        AssistChip(
+                            onClick = { viewModel.setJurisdiction(jur) },
+                            label = { Text(jur.labelDe) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = if (isSelected) Icons.Default.Gavel else Icons.Outlined.AccountBalance,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                    tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            colors = AssistChipDefaults.assistChipColors(
+                                containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant
+                            )
                         )
                     }
                 }
@@ -299,16 +383,29 @@ fun DocumentItemCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer
-                ) {
-                    Text(
-                        text = document.category.labelDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer
+                    ) {
+                        Text(
+                            text = document.category.labelDe,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    ) {
+                        Text(
+                            text = document.jurisdiction.labelDe,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     IconButton(

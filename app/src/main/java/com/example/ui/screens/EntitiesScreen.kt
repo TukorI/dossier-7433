@@ -13,7 +13,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -21,12 +20,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.model.ArchiveEntity
+import com.example.data.model.EntityKind
 import com.example.viewmodel.ArchiveViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,7 +46,7 @@ fun EntitiesScreen(viewModel: ArchiveViewModel) {
                             color = Color(0xFFE85D5D)
                         )
                         Text(
-                            text = "Beschuldigte, Akteure & Beweismittel im Rotlicht-Fokus",
+                            text = "Beschuldigte, Zeugen, Orte & Akteure im Fokus",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -85,7 +84,7 @@ fun EntitiesScreen(viewModel: ArchiveViewModel) {
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Visuelle Fallstudie im markanten Noir-Stil mit rot eingefärbten Porträts der Hauptbeschuldigten und vollständigem Untersuchungsbericht am unteren Bildrand.",
+                            text = "Visuelle Fallstudie im markanten Noir-Stil mit rot eingefärbten Porträts und Beweismittel-Dossiers.",
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFD4CCBC)
                         )
@@ -111,13 +110,14 @@ fun TrueCrimeEntityCard(
     onOpenUrl: (String) -> Unit
 ) {
     val isInspection = LocalInspectionMode.current
-    val previewPainter = if (isInspection) painterResource(R.drawable.img_suspect_epstein) else null
+    val previewPainter = if (isInspection) painterResource(R.drawable.img_archive_hero) else null
 
-    // Determine portrait image based on entity id
     val imageRes = when (entity.id) {
         "ent_epstein" -> R.drawable.img_suspect_epstein
         "ent_maxwell" -> R.drawable.img_suspect_maxwell
-        else -> R.drawable.img_archive_hero
+        "ent_prince_andrew" -> R.drawable.img_suspect_andrew
+        "ent_giuffre" -> R.drawable.img_suspect_giuffre
+        else -> null
     }
 
     Card(
@@ -131,75 +131,125 @@ fun TrueCrimeEntityCard(
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE85D5D).copy(alpha = 0.4f))
     ) {
         Column {
-            // Malerisches rotes Bild oben
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(240.dp)
-            ) {
-                AsyncImage(
-                    model = imageRes,
-                    contentDescription = entity.name,
-                    placeholder = previewPainter,
-                    error = previewPainter,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-
-                // Blood red vignette overlay
+            if (imageRes != null) {
+                // Portrait image for persons
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
+                        .height(240.dp)
+                ) {
+                    AsyncImage(
+                        model = imageRes,
+                        contentDescription = entity.name,
+                        placeholder = previewPainter,
+                        error = previewPainter,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        Color(0xFF5A141A).copy(alpha = 0.6f),
+                                        Color(0xFF141214)
+                                    )
+                                )
+                            )
+                    )
+
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(12.dp),
+                        shape = RoundedCornerShape(6.dp),
+                        color = Color(0xFFE85D5D)
+                    ) {
+                        Text(
+                            text = entity.kind.labelDe.uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(16.dp)
+                    ) {
+                        Text(
+                            text = entity.roleSummary.uppercase(),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFFFF8A8A),
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = entity.name,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White
+                        )
+                    }
+                }
+            } else {
+                // Evidence / Location / Geopolitical dossier header banner for non-persons
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(140.dp)
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    Color.Transparent,
-                                    Color(0xFF5A141A).copy(alpha = 0.6f),
+                                    Color(0xFF5A141A),
+                                    Color(0xFF2D1114),
                                     Color(0xFF141214)
                                 )
                             )
                         )
-                )
-
-                // Badge top right
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(12.dp),
-                    shape = RoundedCornerShape(6.dp),
-                    color = Color(0xFFE85D5D)
                 ) {
-                    Text(
-                        text = entity.kind.labelDe.uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Black,
-                        color = Color.White,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(12.dp),
+                        shape = RoundedCornerShape(6.dp),
+                        color = Color(0xFFE85D5D)
+                    ) {
+                        Text(
+                            text = entity.kind.labelDe.uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
 
-                // Name overlay at bottom of image
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = entity.roleSummary.uppercase(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color(0xFFFF8A8A),
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = entity.name,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Black,
-                        color = Color.White
-                    )
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(16.dp)
+                    ) {
+                        Text(
+                            text = entity.roleSummary.uppercase(),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFFFF8A8A),
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = entity.name,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White
+                        )
+                    }
                 }
             }
 
-            // Text unten im True-Crime Dossier Stil
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -211,9 +261,10 @@ fun TrueCrimeEntityCard(
                 )
 
                 if (entity.keyAliasesOrCodes.isNotEmpty()) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         entity.keyAliasesOrCodes.forEach { alias ->
                             Surface(
