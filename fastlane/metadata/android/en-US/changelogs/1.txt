@@ -1,0 +1,7 @@
+Initial Release (v1.0):
+• 12 verified court & agency dossiers with full-text search, category, and jurisdiction filters
+• 7 case dossiers (individuals, locations, aircraft fleet, networks) with clearly labeled symbolic artwork
+• Chronological timeline (1995–2024) with interactive cross-links and link destination notes
+• Built-in Legal & Archive Glossary and persistent on-device bookmarks
+• Full bilingual UI (English & German) with instant in-app language switcher
+• 100% offline-first, zero trackers, zero ads, and no INTERNET permission for IzzyOnDroid

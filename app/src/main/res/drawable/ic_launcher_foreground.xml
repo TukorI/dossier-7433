@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_epstein_archive_1798498979363"
+        android:drawable="@drawable/ic_dossier_icon_1798553932567"
         android:gravity="center" />
 </layer-list>

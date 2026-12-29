@@ -1,6 +1,7 @@
 Erstveröffentlichung (v1.0):
-- Verifiziertes Aktenarchiv mit Gerichtsbezirks- und Kategoriefiltern
-- True-Crime-Dossiers mit gekennzeichneten künstlerischen Symbolillustrationen
-- Chronologische Untersuchungsachse mit Quellenziel-Erklärungen
-- Interaktive Querverweise & lokal gespeicherte Lesezeichen
-- Vollständig tracker- und berechtigungsfrei für IzzyOnDroid vorbereitet
+• 12 verifizierte Akten-Dossiers mit Suchfunktion, Kategorie- und Gerichtsbezirks-Filtern
+• 7 Falldossiers (Personen, Orte, Privatflotte & Netzwerke) mit gekennzeichneten Symbolillustrationen
+• Chronologischer Zeitstrahl (1995–2024) mit interaktiven Querverweisen
+• Rechts- und Archivglossar sowie dauerhaft lokal gespeicherte Lesezeichen
+• Zweisprachige Oberfläche (Deutsch & Englisch) mit direktem Sprachumschalter
+• Vollständig offline-fähig, werbefrei und ohne INTERNET-Berechtigung für IzzyOnDroid
