@@ -1,0 +1,11 @@
+Dossier 7433 is an independent, bilingual (English & German) open-source documentary archive for Android. It organizes publicly released US federal court filings (including Giuffre v. Maxwell, 1:15-cv-07433 and United States v. Maxwell, 20 Cr. 330), FBI FOIA Vault releases, DOJ OIG reports, USVI banking litigation, and pilot flight logs with direct links to primary repositories.
+
+Features:
+• 12 detailed record dossiers with category and jurisdiction filters (SDNY, Florida, USVI, International)
+• Full bilingual UI (English & German) with instant in-app language switcher and automatic system locale detection
+• Case dossiers for individuals, locations, aircraft, and networks featuring clearly labeled artistic symbolic illustrations
+• 12 chronological timeline milestones (1995–2024) with interactive cross-links between filings and entities
+• Built-in Legal & Archive Glossary (Docket, Deposition, NPA, CVRA, FOIA, SAR) and persistent on-device bookmarks
+• Privacy-first & offline-first: zero trackers, zero ads, no INTERNET permission required
+
+Disclaimer: All records index publicly released judicial and government material. Inclusion of any name does not constitute evidence of wrongdoing.

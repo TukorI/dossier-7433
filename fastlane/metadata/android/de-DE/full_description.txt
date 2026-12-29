@@ -1,0 +1,11 @@
+Dossier 7433 ist ein unabhängiges, zweisprachiges (Deutsch & Englisch) Open-Source-Aktenarchiv für Android. Die App bündelt öffentlich zugängliche US-Gerichtsakten (u. a. Giuffre v. Maxwell, 1:15-cv-07433 und United States v. Maxwell, 20 Cr. 330), FBI-FOIA-Freigaben, DOJ-Berichte, Bankenklagen (USVI) und Flugprotokolle mit direkten Verlinkungen auf die jeweiligen Primärquellen.
+
+Funktionen:
+• 12 ausführliche Akten-Dossiers mit Kategorie- und Gerichtsbezirks-Filtern (SDNY, Florida, USVI, International)
+• Zweisprachige Oberfläche (Deutsch & Englisch) mit direktem Sprachumschalter
+• Falldossiers zu beteiligten Personen, Orten, Flugzeugen und Netzwerken mit klar gekennzeichneten künstlerischen Symbolillustrationen
+• 12 Meilensteine auf der chronologischen Untersuchungsachse (1995–2024) mit interaktiven Querverweisen
+• Rechts- und Archivglossar (Docket, Deposition, NPA, CVRA, FOIA, SAR) sowie dauerhaft lokal gespeicherte Lesezeichen
+• 100 % offline nutzbar: keine Tracker, keine Werbung, keine Hintergrund-Verbindungen, keine Internet-Berechtigung
+
+Rechtlicher Hinweis: Alle dargestellten Inhalte basieren auf öffentlich zugänglichen Gerichtsunterlagen und Behördenveröffentlichungen. Die Nennung einer Person begründet keinen Schuldnachweis.

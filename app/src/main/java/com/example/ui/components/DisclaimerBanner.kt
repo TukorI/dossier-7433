@@ -10,13 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.ArchiveBrassGold
-import com.example.ui.theme.ArchiveBrassContainer
+import com.example.R
 
 @Composable
-fun DisclaimerBanner(modifier: Modifier = Modifier) {
+fun DisclaimerBanner(
+    modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.disclaimer_title),
+    body: String = stringResource(R.string.disclaimer_body)
+) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -35,26 +39,26 @@ fun DisclaimerBanner(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .size(36.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(ArchiveBrassContainer),
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Info,
-                    contentDescription = "Hinweis",
-                    tint = ArchiveBrassGold,
+                    contentDescription = title,
+                    tint = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(20.dp)
                 )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Dokumentarischer Hinweis & Transparenz",
+                    text = title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
-                    text = "Dieses mobile Archiv bündelt offiziell freigegebene US-Gerichtsakten, Flugprotokolle und Behördenberichte mit direkten Verlinkungen zu Primärquellen (CourtListener, DOJ, DocumentCloud). Die Nennung einer Person begründet für sich keinen Schuldnachweis.",
+                    text = body,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

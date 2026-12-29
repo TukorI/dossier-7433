@@ -1,15 +1,5 @@
 <resources>
     <string name="app_name">Dossier 7433</string>
-    <string name="nav_archive">Archiv</string>
-    <string name="nav_entities">Personen &amp; Orte</string>
-    <string name="nav_timeline">Zeitstrahl</string>
-    <string name="nav_sources">Quellen</string>
-    <string name="search_placeholder">Akten, Namen, Aktenzeichen suchen…</string>
-    <string name="action_open_source">Originalquelle öffnen</string>
-    <string name="action_share_link">Link teilen</string>
-    <string name="action_copy_link">Link kopieren</string>
-    <string name="action_bookmark_add">Merken</string>
-    <string name="action_bookmark_remove">Gemerkt</string>
-    <string name="disclaimer_title">Dokumentarischer Hinweis</string>
-    <string name="disclaimer_body">Dieses mobile Archiv bündelt öffentlich freigegebene US-Gerichtsakten, Flugprotokolle und Behördenunterlagen mit direkter Verlinkung auf die jeweiligen Primärquellen. Die Nennung einer Person in Gerichts- oder Flugunterlagen stellt für sich genommen keinen Beweis für ein Fehlverhalten dar.</string>
+    <string name="disclaimer_title">Documentary Notice</string>
+    <string name="disclaimer_body">This mobile archive organizes publicly released US federal court filings, flight logs, and agency records with direct links to primary repositories. Being named in court records or flight logs does not constitute evidence of wrongdoing.</string>
 </resources>

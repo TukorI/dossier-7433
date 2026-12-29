@@ -1,0 +1,6 @@
+Erstveröffentlichung (v1.0):
+- Verifiziertes Aktenarchiv mit Gerichtsbezirks- und Kategoriefiltern
+- True-Crime-Dossiers mit gekennzeichneten künstlerischen Symbolillustrationen
+- Chronologische Untersuchungsachse mit Quellenziel-Erklärungen
+- Interaktive Querverweise & lokal gespeicherte Lesezeichen
+- Vollständig tracker- und berechtigungsfrei für IzzyOnDroid vorbereitet
